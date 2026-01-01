@@ -11,6 +11,7 @@ namespace Gestion_VoitureBigData.Services
         Task<Client> CreateClientAsync(Client client);
         Task<Client> UpdateClientAsync(Client client);
         Task DeleteClientAsync(string id);
+        Task ResetPasswordAsync(string id, string newPassword);
 
         // Véhicules
         Task<List<Vehicule>> GetAllVehiculesAsync();

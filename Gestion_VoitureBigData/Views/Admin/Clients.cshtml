@@ -34,8 +34,77 @@
                             <small class="text-white-50">@client.Email</small>
                         </div>
                     </div>
-                    <div class="text-white-50">
+                    <div class="text-white-50 mb-3">
                         <i class="bi bi-telephone me-2"></i>@(string.IsNullOrEmpty(client.Telephone) ? "Non renseigné" : client.Telephone)
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a asp-action="ClientDetails" asp-route-id="@client.Id" class="btn btn-sm btn-outline-info flex-fill">
+                            <i class="bi bi-eye me-1"></i>Détails
+                        </a>
+                        <button type="button" class="btn btn-sm btn-outline-warning flex-fill" data-bs-toggle="modal" data-bs-target="#editModal-@client.Id">
+                            <i class="bi bi-pencil me-1"></i>Modifier
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal-@client.Id">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Edit Modal -->
+            <div class="modal fade" id="editModal-@client.Id" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content bg-dark border-warning">
+                        <div class="modal-header border-secondary">
+                            <h5 class="modal-title text-warning"><i class="bi bi-pencil-square me-2"></i>Modifier le client</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <form asp-action="EditClient" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="Id" value="@client.Id" />
+                            <input type="hidden" name="MotDePasse" value="@client.MotDePasse" />
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label class="form-label"><i class="bi bi-person me-1"></i>Nom complet <span class="text-danger">*</span></label>
+                                    <input type="text" name="Nom" value="@client.Nom" class="form-control bg-dark border-secondary text-white" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label"><i class="bi bi-envelope me-1"></i>Email <span class="text-danger">*</span></label>
+                                    <input type="email" name="Email" value="@client.Email" class="form-control bg-dark border-secondary text-white" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label"><i class="bi bi-telephone me-1"></i>Téléphone</label>
+                                    <input type="text" name="Telephone" value="@client.Telephone" class="form-control bg-dark border-secondary text-white" placeholder="06XXXXXXXX" />
+                                </div>
+                            </div>
+                            <div class="modal-footer border-secondary">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                                <button type="submit" class="btn btn-warning"><i class="bi bi-check-lg me-1"></i>Enregistrer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div class="modal fade" id="deleteModal-@client.Id" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content bg-dark border-danger">
+                        <div class="modal-header border-secondary">
+                            <h5 class="modal-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Confirmer la suppression</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Êtes-vous sûr de vouloir supprimer définitivement le client <strong>@client.Nom</strong> ?</p>
+                            <p class="text-warning mb-0"><i class="bi bi-info-circle me-1"></i>Cette action est irréversible et supprimera également toutes les réservations associées.</p>
+                        </div>
+                        <div class="modal-footer border-secondary">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                            <form asp-action="DeleteClient" asp-route-id="@client.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Supprimer</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>

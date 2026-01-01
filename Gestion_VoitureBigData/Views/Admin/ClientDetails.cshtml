@@ -1,0 +1,145 @@
+@model Gestion_VoitureBigData.Models.Client
+@{
+    ViewData["Title"] = "Détails du Client";
+    var reservations = ViewBag.Reservations as List<Gestion_VoitureBigData.Models.Reservation> ?? new List<Gestion_VoitureBigData.Models.Reservation>();
+}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index" class="text-info">Administration</a></li>
+        <li class="breadcrumb-item"><a asp-action="Clients" class="text-info">Clients</a></li>
+        <li class="breadcrumb-item active text-white-50">@Model.Nom</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <!-- Client Information Card -->
+    <div class="col-lg-4">
+        <div class="card p-4 h-100">
+            <div class="text-center mb-4">
+                <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width: 100px; height: 100px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));">
+                    <i class="bi bi-person-fill text-info" style="font-size: 3rem;"></i>
+                </div>
+                <h3 class="mb-1">@Model.Nom</h3>
+                <span class="badge bg-info">Client</span>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-3 p-3 rounded" style="background: rgba(255,255,255,0.05);">
+                    <i class="bi bi-envelope text-info fs-5 me-3"></i>
+                    <div>
+                        <small class="text-white-50 d-block">Email</small>
+                        <span>@Model.Email</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mb-3 p-3 rounded" style="background: rgba(255,255,255,0.05);">
+                    <i class="bi bi-telephone text-info fs-5 me-3"></i>
+                    <div>
+                        <small class="text-white-50 d-block">Téléphone</small>
+                        <span>@(string.IsNullOrEmpty(Model.Telephone) ? "Non renseigné" : Model.Telephone)</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center p-3 rounded" style="background: rgba(255,255,255,0.05);">
+                    <i class="bi bi-calendar-check text-info fs-5 me-3"></i>
+                    <div>
+                        <small class="text-white-50 d-block">Réservations</small>
+                        <span>@reservations.Count réservation(s)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column gap-2">
+                <a asp-action="EditClient" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil me-2"></i>Modifier les informations
+                </a>
+                <form asp-action="ResetPassword" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-info w-100" onclick="return confirm('Êtes-vous sûr de vouloir réinitialiser le mot de passe ?');">
+                        <i class="bi bi-key me-2"></i>Réinitialiser le mot de passe
+                    </button>
+                </form>
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                    <i class="bi bi-trash me-2"></i>Supprimer le client
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservations History -->
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h4 class="mb-4"><i class="bi bi-clock-history me-2"></i>Historique des réservations</h4>
+
+            @if (reservations.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover">
+                        <thead>
+                            <tr>
+                                <th>Véhicule</th>
+                                <th>Date début</th>
+                                <th>Date fin</th>
+                                <th>Prix total</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var reservation in reservations)
+                            {
+                                var statusClass = reservation.Statut switch
+                                {
+                                    "Confirmée" => "bg-success",
+                                    "En attente" => "bg-warning text-dark",
+                                    "Annulée" => "bg-danger",
+                                    "Terminée" => "bg-info",
+                                    _ => "bg-secondary"
+                                };
+                                <tr>
+                                    <td>
+                                        <strong>@reservation.Vehicule?.Marque @reservation.Vehicule?.Modele</strong>
+                                    </td>
+                                    <td>@reservation.DateDebut.ToString("dd/MM/yyyy")</td>
+                                    <td>@reservation.DateFin.ToString("dd/MM/yyyy")</td>
+                                    <td>@reservation.PrixTotal.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))</td>
+                                    <td><span class="badge @statusClass">@reservation.Statut</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-calendar-x display-1 text-white-50 mb-3"></i>
+                    <h5>Aucune réservation</h5>
+                    <p class="text-white-50">Ce client n'a pas encore effectué de réservation.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border-danger">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Confirmer la suppression</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer définitivement le client <strong>@Model.Nom</strong> ?</p>
+                <p class="text-warning mb-0"><i class="bi bi-info-circle me-1"></i>Cette action est irréversible et supprimera également toutes les réservations associées.</p>
+            </div>
+            <div class="modal-footer border-secondary">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <form asp-action="DeleteClient" asp-route-id="@Model.Id" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Supprimer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

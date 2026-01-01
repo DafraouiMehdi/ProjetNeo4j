@@ -1,0 +1,67 @@
+@model Gestion_VoitureBigData.Models.Client
+@{
+    ViewData["Title"] = "Modifier le Client";
+}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index" class="text-info">Administration</a></li>
+        <li class="breadcrumb-item"><a asp-action="Clients" class="text-info">Clients</a></li>
+        <li class="breadcrumb-item"><a asp-action="ClientDetails" asp-route-id="@Model.Id" class="text-info">@Model.Nom</a></li>
+        <li class="breadcrumb-item active text-white-50">Modifier</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width: 80px; height: 80px; background: linear-gradient(135deg, rgba(255, 193, 7, 0.3), rgba(255, 152, 0, 0.3));">
+                    <i class="bi bi-pencil-square text-warning" style="font-size: 2rem;"></i>
+                </div>
+                <h3>Modifier le client</h3>
+                <p class="text-white-50">Mettez à jour les informations du client</p>
+            </div>
+
+            <form asp-action="EditClient" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="MotDePasse" />
+
+                <div class="mb-4">
+                    <label asp-for="Nom" class="form-label">
+                        <i class="bi bi-person me-1"></i>Nom complet <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="Nom" class="form-control bg-dark border-secondary text-white" placeholder="Entrez le nom complet" required />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Email" class="form-label">
+                        <i class="bi bi-envelope me-1"></i>Email <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="Email" type="email" class="form-control bg-dark border-secondary text-white" placeholder="exemple@email.com" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Telephone" class="form-label">
+                        <i class="bi bi-telephone me-1"></i>Téléphone
+                    </label>
+                    <input asp-for="Telephone" class="form-control bg-dark border-secondary text-white" placeholder="06XXXXXXXX" />
+                    <span asp-validation-for="Telephone" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <a asp-action="ClientDetails" asp-route-id="@Model.Id" class="btn btn-secondary flex-fill">
+                        <i class="bi bi-x-lg me-2"></i>Annuler
+                    </a>
+                    <button type="submit" class="btn btn-warning flex-fill">
+                        <i class="bi bi-check-lg me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

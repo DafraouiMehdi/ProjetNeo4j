@@ -91,32 +91,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\ce pc\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "/Users/ilyass/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ce pc\\Dotnet\\Gestion_VoitureBigData\\Gestion_VoitureBigData\\Gestion_VoitureBigData.csproj",
+      "projectUniqueName": "/Users/ilyass/Desktop/ProjetNeo4j/Gestion_VoitureBigData/Gestion_VoitureBigData.csproj",
       "projectName": "Gestion_VoitureBigData",
-      "projectPath": "C:\\Users\\ce pc\\Dotnet\\Gestion_VoitureBigData\\Gestion_VoitureBigData\\Gestion_VoitureBigData.csproj",
-      "packagesPath": "C:\\Users\\ce pc\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ce pc\\Dotnet\\Gestion_VoitureBigData\\Gestion_VoitureBigData\\obj\\",
+      "projectPath": "/Users/ilyass/Desktop/ProjetNeo4j/Gestion_VoitureBigData/Gestion_VoitureBigData.csproj",
+      "packagesPath": "/Users/ilyass/.nuget/packages/",
+      "outputPath": "/Users/ilyass/Desktop/ProjetNeo4j/Gestion_VoitureBigData/obj/",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\ce pc\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/Users/ilyass/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -134,7 +126,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "10.0.100"
     },
     "frameworks": {
       "net8.0": {
@@ -164,7 +157,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.101/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

@@ -271,6 +271,139 @@ namespace Gestion_VoitureBigData.Controllers
             return View(clients);
         }
 
+        // GET: /Admin/ClientDetails/5
+        public async Task<IActionResult> ClientDetails(string id)
+        {
+            if (!IsAdminLoggedIn())
+            {
+                return RedirectToAction("Login");
+            }
+
+            if (string.IsNullOrEmpty(id))
+            {
+                return NotFound();
+            }
+
+            var client = await _neo4jService.GetClientByIdAsync(id);
+            if (client == null)
+            {
+                return NotFound();
+            }
+
+            // Get client's reservations history
+            var reservations = await _neo4jService.GetReservationsByClientIdAsync(id);
+            ViewBag.Reservations = reservations;
+
+            return View(client);
+        }
+
+        // GET: /Admin/EditClient/5
+        public async Task<IActionResult> EditClient(string id)
+        {
+            if (!IsAdminLoggedIn())
+            {
+                return RedirectToAction("Login");
+            }
+
+            if (string.IsNullOrEmpty(id))
+            {
+                return NotFound();
+            }
+
+            var client = await _neo4jService.GetClientByIdAsync(id);
+            if (client == null)
+            {
+                return NotFound();
+            }
+
+            return View(client);
+        }
+
+        // POST: /Admin/EditClient
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditClient(Client client)
+        {
+            if (!IsAdminLoggedIn())
+            {
+                return RedirectToAction("Login");
+            }
+
+            if (string.IsNullOrEmpty(client.Nom) || string.IsNullOrEmpty(client.Email))
+            {
+                TempData["Error"] = "Le nom et l'email sont obligatoires";
+                return View(client);
+            }
+
+            try
+            {
+                await _neo4jService.UpdateClientAsync(client);
+                TempData["Success"] = "Client modifié avec succès";
+                return RedirectToAction("Clients");
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Erreur lors de la modification: " + ex.Message;
+                return View(client);
+            }
+        }
+
+        // POST: /Admin/DeleteClient/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteClient(string id)
+        {
+            if (!IsAdminLoggedIn())
+            {
+                return RedirectToAction("Login");
+            }
+
+            try
+            {
+                await _neo4jService.DeleteClientAsync(id);
+                TempData["Success"] = "Client supprimé définitivement";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Erreur lors de la suppression: " + ex.Message;
+            }
+
+            return RedirectToAction("Clients");
+        }
+
+        // POST: /Admin/ResetPassword/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(string id)
+        {
+            if (!IsAdminLoggedIn())
+            {
+                return RedirectToAction("Login");
+            }
+
+            try
+            {
+                // Generate a random password
+                var newPassword = GenerateRandomPassword(10);
+                await _neo4jService.ResetPasswordAsync(id, newPassword);
+                TempData["Success"] = $"Mot de passe réinitialisé avec succès. Nouveau mot de passe: {newPassword}";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Erreur lors de la réinitialisation: " + ex.Message;
+            }
+
+            return RedirectToAction("ClientDetails", new { id });
+        }
+
+        private static string GenerateRandomPassword(int length)
+        {
+            const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$";
+            var random = new Random();
+            return new string(Enumerable.Repeat(chars, length)
+                .Select(s => s[random.Next(s.Length)]).ToArray());
+        }
+
         #endregion
     }
 }

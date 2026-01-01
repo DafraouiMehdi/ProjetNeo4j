@@ -81,8 +81,8 @@ namespace Gestion_VoitureBigData.Services
             await session.ExecuteWriteAsync(async tx =>
             {
                 await tx.RunAsync(
-                    @"CREATE (c:Client {id: $id, nom: $nom, email: $email, telephone: $telephone})",
-                    new { id = client.Id, nom = client.Nom, email = client.Email, telephone = client.Telephone });
+                    @"CREATE (c:Client {id: $id, nom: $nom, email: $email, telephone: $telephone, motDePasse: $motDePasse})",
+                    new { id = client.Id, nom = client.Nom, email = client.Email, telephone = client.Telephone, motDePasse = client.MotDePasse });
             });
             return client;
         }
@@ -94,8 +94,8 @@ namespace Gestion_VoitureBigData.Services
             {
                 await tx.RunAsync(
                     @"MATCH (c:Client {id: $id})
-                      SET c.nom = $nom, c.email = $email, c.telephone = $telephone",
-                    new { id = client.Id, nom = client.Nom, email = client.Email, telephone = client.Telephone });
+                      SET c.nom = $nom, c.email = $email, c.telephone = $telephone, c.motDePasse = $motDePasse",
+                    new { id = client.Id, nom = client.Nom, email = client.Email, telephone = client.Telephone, motDePasse = client.MotDePasse });
             });
             return client;
         }
@@ -113,6 +113,18 @@ namespace Gestion_VoitureBigData.Services
             });
         }
 
+        public async Task ResetPasswordAsync(string id, string newPassword)
+        {
+            await using var session = GetSession();
+            await session.ExecuteWriteAsync(async tx =>
+            {
+                await tx.RunAsync(
+                    @"MATCH (c:Client {id: $id})
+                      SET c.motDePasse = $motDePasse",
+                    new { id, motDePasse = newPassword });
+            });
+        }
+
         private static Client MapToClient(INode node)
         {
             return new Client
@@ -120,7 +132,8 @@ namespace Gestion_VoitureBigData.Services
                 Id = node["id"].As<string>(),
                 Nom = node["nom"].As<string>(),
                 Email = node["email"].As<string>(),
-                Telephone = node["telephone"].As<string>()
+                Telephone = node["telephone"].As<string>(),
+                MotDePasse = node.Properties.ContainsKey("motDePasse") ? node["motDePasse"].As<string>() : string.Empty
             };
         }
 
