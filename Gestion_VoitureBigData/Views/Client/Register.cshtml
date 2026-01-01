@@ -1,0 +1,64 @@
+@model Gestion_VoitureBigData.Models.Client
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-person-plus display-3 text-success"></i>
+                <h3 class="mt-3">Créer un compte</h3>
+                <p class="text-white-50">Inscrivez-vous pour réserver des véhicules</p>
+            </div>
+
+            <form asp-controller="Client" asp-action="Register" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Nom complet *</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                            <i class="bi bi-person text-white-50"></i>
+                        </span>
+                        <input type="text" name="Nom" class="form-control" placeholder="Jean Dupont" 
+                               value="@Model?.Nom" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Adresse email *</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                            <i class="bi bi-envelope text-white-50"></i>
+                        </span>
+                        <input type="email" name="Email" class="form-control" placeholder="votre@email.com" 
+                               value="@Model?.Email" required />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Téléphone</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                            <i class="bi bi-telephone text-white-50"></i>
+                        </span>
+                        <input type="tel" name="Telephone" class="form-control" placeholder="0612345678" 
+                               value="@Model?.Telephone" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-lg w-100">
+                    <i class="bi bi-check-circle me-2"></i>Créer mon compte
+                </button>
+            </form>
+
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+
+            <div class="text-center">
+                <p class="text-white-50 mb-2">Déjà inscrit?</p>
+                <a asp-controller="Client" asp-action="Login" class="btn btn-outline-light">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Se connecter
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

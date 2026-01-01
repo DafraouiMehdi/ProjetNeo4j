@@ -1,0 +1,89 @@
+@model IEnumerable<Gestion_VoitureBigData.Models.Reservation>
+@{
+    ViewData["Title"] = "Mes Réservations";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="bi bi-calendar-check me-2"></i>Mes Réservations</h2>
+        <p class="text-white-50 mb-0">Historique de vos réservations de véhicules</p>
+    </div>
+    <a asp-controller="Vehicules" asp-action="Index" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Nouvelle réservation
+    </a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Véhicule</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Prix total</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reservation in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@reservation.Vehicule?.Marque @reservation.Vehicule?.Modele</strong>
+                            <br><small class="text-white-50">@reservation.Vehicule?.Annee</small>
+                        </td>
+                        <td>@reservation.DateDebut.ToString("dd/MM/yyyy")</td>
+                        <td>@reservation.DateFin.ToString("dd/MM/yyyy")</td>
+                        <td><span class="text-info fw-bold">@reservation.PrixTotal €</span></td>
+                        <td>
+                            @switch (reservation.Statut)
+                            {
+                                case "En attente":
+                                    <span class="badge bg-warning text-dark">@reservation.Statut</span>
+                                    break;
+                                case "Confirmée":
+                                    <span class="badge bg-success">@reservation.Statut</span>
+                                    break;
+                                case "Terminée":
+                                    <span class="badge bg-info">@reservation.Statut</span>
+                                    break;
+                                case "Annulée":
+                                    <span class="badge bg-danger">@reservation.Statut</span>
+                                    break;
+                                default:
+                                    <span class="badge bg-secondary">@reservation.Statut</span>
+                                    break;
+                            }
+                        </td>
+                        <td>
+                            @if (reservation.Statut == "En attente")
+                            {
+                                <form asp-controller="Reservations" asp-action="Annuler" asp-route-id="@reservation.Id" 
+                                      method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                            onclick="return confirm('Êtes-vous sûr de vouloir annuler cette réservation?')">
+                                        <i class="bi bi-x-circle"></i> Annuler
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="card p-5 text-center">
+        <i class="bi bi-calendar-x display-1 text-white-50 mb-3"></i>
+        <h4>Aucune réservation</h4>
+        <p class="text-white-50">Vous n'avez pas encore effectué de réservation.</p>
+        <a asp-controller="Vehicules" asp-action="Index" class="btn btn-primary mt-2">
+            <i class="bi bi-car-front me-1"></i>Voir les véhicules
+        </a>
+    </div>
+}

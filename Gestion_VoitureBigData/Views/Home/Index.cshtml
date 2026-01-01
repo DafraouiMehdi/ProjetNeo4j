@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="hero-section text-center">
+    <h1 class="display-4 fw-bold mb-3">
+        <i class="bi bi-car-front-fill me-2"></i>Bienvenue sur AutoLoc Pro
+    </h1>
+    <p class="lead mb-4">
+        Votre solution de location de voitures avec la puissance de Neo4j
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+        <a asp-controller="Vehicules" asp-action="Index" class="btn btn-light btn-lg px-4">
+            <i class="bi bi-search me-2"></i>Voir les véhicules
+        </a>
+        <a asp-controller="Client" asp-action="Register" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-person-plus me-2"></i>S'inscrire
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+            <div class="card-body">
+                <i class="bi bi-car-front display-3 text-info mb-3"></i>
+                <h5 class="card-title">Large Choix de Véhicules</h5>
+                <p class="card-text">
+                    Parcourez notre catalogue de véhicules disponibles à la location, des citadines aux berlines de luxe.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+            <div class="card-body">
+                <i class="bi bi-calendar-check display-3 text-success mb-3"></i>
+                <h5 class="card-title">Réservation Facile</h5>
+                <p class="card-text">
+                    Réservez en quelques clics avec notre système intuitif. Choisissez vos dates et confirmez.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-4">
+            <div class="card-body">
+                <i class="bi bi-graph-up display-3 text-warning mb-3"></i>
+                <h5 class="card-title">Propulsé par Neo4j</h5>
+                <p class="card-text">
+                    Base de données graphe pour des relations optimisées entre clients, réservations et véhicules.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 mb-4">
+    <h4 class="mb-3"><i class="bi bi-diagram-3 me-2"></i>Architecture Neo4j</h4>
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <p class="text-white-50">
+                Notre système utilise Neo4j, une base de données orientée graphe, pour modéliser naturellement les relations entre :
+            </p>
+            <ul class="text-white-50">
+                <li><strong class="text-white">Client</strong> → EFFECTUE → <strong class="text-white">Réservation</strong></li>
+                <li><strong class="text-white">Réservation</strong> → CONCERNE → <strong class="text-white">Véhicule</strong></li>
+                <li><strong class="text-white">Administrateur</strong> → GÈRE → <strong class="text-white">Véhicule</strong></li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h3 class="text-info">∞</h3>
+                        <small>Relations</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="text-success">⚡</h3>
+                        <small>Rapide</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="text-warning">🔗</h3>
+                        <small>Connecté</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

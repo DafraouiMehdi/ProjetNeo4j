@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "eiUumuia5dQ=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\ce pc\\Dotnet\\Gestion_VoitureBigData\\Gestion_VoitureBigData\\Gestion_VoitureBigData.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ce pc\\.nuget\\packages\\neo4j.driver\\5.28.4\\neo4j.driver.5.28.4.nupkg.sha512",
+    "C:\\Users\\ce pc\\.nuget\\packages\\system.io.pipelines\\8.0.0\\system.io.pipelines.8.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

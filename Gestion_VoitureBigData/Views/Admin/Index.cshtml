@@ -1,0 +1,115 @@
+@{
+    ViewData["Title"] = "Administration";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="bi bi-gear me-2"></i>Tableau de bord</h2>
+        <p class="text-white-50 mb-0">Gérez votre parc automobile et les réservations</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-car-front display-4 text-info mb-2"></i>
+            <h3 class="text-info">@ViewBag.TotalVehicules</h3>
+            <p class="text-white-50 mb-0">Véhicules au total</p>
+            <small class="text-success">@ViewBag.VehiculesDisponibles disponibles</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-calendar-check display-4 text-success mb-2"></i>
+            <h3 class="text-success">@ViewBag.TotalReservations</h3>
+            <p class="text-white-50 mb-0">Réservations</p>
+            <small class="text-warning">@ViewBag.ReservationsEnAttente en attente</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="bi bi-people display-4 text-warning mb-2"></i>
+            <h3 class="text-warning">@ViewBag.TotalClients</h3>
+            <p class="text-white-50 mb-0">Clients inscrits</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-car-front-fill display-5 text-info me-3"></i>
+                <div>
+                    <h5 class="mb-1">Gestion des Véhicules</h5>
+                    <p class="text-white-50 mb-0">Ajoutez, modifiez ou supprimez des véhicules</p>
+                </div>
+            </div>
+            <a asp-controller="Admin" asp-action="Vehicules" class="btn btn-primary w-100">
+                <i class="bi bi-arrow-right me-1"></i>Gérer les véhicules
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-calendar-week display-5 text-success me-3"></i>
+                <div>
+                    <h5 class="mb-1">Gestion des Réservations</h5>
+                    <p class="text-white-50 mb-0">Consultez et gérez toutes les réservations</p>
+                </div>
+            </div>
+            <a asp-controller="Admin" asp-action="Reservations" class="btn btn-success w-100">
+                <i class="bi bi-arrow-right me-1"></i>Voir les réservations
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-people-fill display-5 text-warning me-3"></i>
+                <div>
+                    <h5 class="mb-1">Clients</h5>
+                    <p class="text-white-50 mb-0">Consultez la liste des clients inscrits</p>
+                </div>
+            </div>
+            <a asp-controller="Admin" asp-action="Clients" class="btn btn-warning w-100">
+                <i class="bi bi-arrow-right me-1"></i>Voir les clients
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 mt-5">
+    <h5 class="mb-3"><i class="bi bi-diagram-3 me-2"></i>Modèle de données Neo4j</h5>
+    <p class="text-white-50">
+        Ce système utilise Neo4j pour stocker les relations entre les entités:
+    </p>
+    <div class="row text-center">
+        <div class="col-md-4">
+            <div class="p-3 rounded" style="background: rgba(79, 172, 254, 0.2);">
+                <i class="bi bi-person-circle display-6 text-info"></i>
+                <p class="mt-2 mb-0"><strong>Client</strong></p>
+                <small class="text-white-50">Utilisateurs du système</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 rounded" style="background: rgba(0, 242, 254, 0.2);">
+                <i class="bi bi-calendar-check display-6 text-success"></i>
+                <p class="mt-2 mb-0"><strong>Réservation</strong></p>
+                <small class="text-white-50">Demandes de location</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 rounded" style="background: rgba(102, 126, 234, 0.2);">
+                <i class="bi bi-car-front display-6 text-warning"></i>
+                <p class="mt-2 mb-0"><strong>Véhicule</strong></p>
+                <small class="text-white-50">Parc automobile</small>
+            </div>
+        </div>
+    </div>
+    <p class="text-center text-white-50 mt-3">
+        <code>Client</code> → <span class="text-info">EFFECTUE</span> → <code>Réservation</code> → 
+        <span class="text-success">CONCERNE</span> → <code>Véhicule</code>
+    </p>
+</div>

@@ -1,0 +1,118 @@
+@model IEnumerable<Gestion_VoitureBigData.Models.Reservation>
+@{
+    ViewData["Title"] = "Gestion des Réservations";
+}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index" class="text-info">Administration</a></li>
+        <li class="breadcrumb-item active text-white-50">Réservations</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="bi bi-calendar-check me-2"></i>Gestion des Réservations</h2>
+        <p class="text-white-50 mb-0">Consultez et gérez toutes les réservations</p>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Véhicule</th>
+                    <th>Dates</th>
+                    <th>Prix total</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reservation in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@reservation.Client?.Nom</strong>
+                            <br><small class="text-white-50">@reservation.Client?.Email</small>
+                        </td>
+                        <td>
+                            <strong>@reservation.Vehicule?.Marque @reservation.Vehicule?.Modele</strong>
+                            <br><small class="text-white-50">@reservation.Vehicule?.Annee</small>
+                        </td>
+                        <td>
+                            <small>
+                                <i class="bi bi-calendar text-info"></i> @reservation.DateDebut.ToString("dd/MM/yyyy")
+                                <br>
+                                <i class="bi bi-calendar-check text-success"></i> @reservation.DateFin.ToString("dd/MM/yyyy")
+                            </small>
+                        </td>
+                        <td><span class="text-info fw-bold">@reservation.PrixTotal €</span></td>
+                        <td>
+                            @switch (reservation.Statut)
+                            {
+                                case "En attente":
+                                    <span class="badge bg-warning text-dark">@reservation.Statut</span>
+                                    break;
+                                case "Confirmée":
+                                    <span class="badge bg-success">@reservation.Statut</span>
+                                    break;
+                                case "Terminée":
+                                    <span class="badge bg-info">@reservation.Statut</span>
+                                    break;
+                                case "Annulée":
+                                    <span class="badge bg-danger">@reservation.Statut</span>
+                                    break;
+                                default:
+                                    <span class="badge bg-secondary">@reservation.Statut</span>
+                                    break;
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                @if (reservation.Statut == "En attente")
+                                {
+                                    <form asp-controller="Admin" asp-action="UpdateStatut" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@reservation.Id" />
+                                        <input type="hidden" name="statut" value="Confirmée" />
+                                        <button type="submit" class="btn btn-sm btn-success" title="Confirmer">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+                                    </form>
+                                }
+                                @if (reservation.Statut == "Confirmée")
+                                {
+                                    <form asp-controller="Admin" asp-action="UpdateStatut" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@reservation.Id" />
+                                        <input type="hidden" name="statut" value="Terminée" />
+                                        <button type="submit" class="btn btn-sm btn-info" title="Terminer">
+                                            <i class="bi bi-check-all"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <form asp-controller="Admin" asp-action="DeleteReservation" asp-route-id="@reservation.Id" 
+                                      method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                            onclick="return confirm('Supprimer cette réservation?')" title="Supprimer">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="card p-5 text-center">
+        <i class="bi bi-calendar-x display-1 text-white-50 mb-3"></i>
+        <h4>Aucune réservation</h4>
+        <p class="text-white-50">Aucune réservation n'a encore été effectuée.</p>
+    </div>
+}

@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ce pc\\Dotnet\\Gestion_VoitureBigData\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{479F4A56-3623-4709-BDCD-CF239FE18594}|Gestion_VoitureBigData\\Gestion_VoitureBigData.csproj|c:\\users\\ce pc\\dotnet\\gestion_voiturebigdata\\gestion_voiturebigdata\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{479F4A56-3623-4709-BDCD-CF239FE18594}|Gestion_VoitureBigData\\Gestion_VoitureBigData.csproj|solutionrelative:gestion_voiturebigdata\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\ce pc\\Dotnet\\Gestion_VoitureBigData\\Gestion_VoitureBigData\\appsettings.json",
+              "RelativeDocumentMoniker": "Gestion_VoitureBigData\\appsettings.json",
+              "ToolTip": "C:\\Users\\ce pc\\Dotnet\\Gestion_VoitureBigData\\Gestion_VoitureBigData\\appsettings.json",
+              "RelativeToolTip": "Gestion_VoitureBigData\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-01T12:52:23.826Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

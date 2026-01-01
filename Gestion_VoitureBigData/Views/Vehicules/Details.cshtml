@@ -1,0 +1,91 @@
+@model Gestion_VoitureBigData.Models.Vehicule
+@{
+    ViewData["Title"] = $"Détails - {Model.Marque} {Model.Modele}";
+}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Vehicules" asp-action="Index" class="text-info">Véhicules</a></li>
+        <li class="breadcrumb-item active text-white-50">@Model.Marque @Model.Modele</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="w-100 rounded-4" alt="@Model.Marque @Model.Modele" 
+                 style="max-height: 400px; object-fit: cover;">
+        }
+        else
+        {
+            <div class="d-flex align-items-center justify-content-center rounded-4" 
+                 style="height: 400px; background: rgba(102, 126, 234, 0.2);">
+                <i class="bi bi-car-front display-1 text-info"></i>
+            </div>
+        }
+    </div>
+    <div class="col-lg-6">
+        <div class="card p-4 h-100">
+            <h2 class="mb-3">@Model.Marque @Model.Modele</h2>
+            
+            <div class="mb-4">
+                <span class="badge bg-secondary me-2">@Model.Annee</span>
+                <span class="badge bg-info me-2">@Model.Couleur</span>
+                <span class="badge bg-warning text-dark me-2">@Model.TypeCarburant</span>
+                @if (Model.Disponible)
+                {
+                    <span class="badge bg-success">Disponible</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Non disponible</span>
+                }
+            </div>
+
+            <div class="mb-4">
+                <h4 class="text-info">
+                    <i class="bi bi-currency-euro"></i>@Model.PrixParJour
+                    <small class="text-white-50 fs-6">/jour</small>
+                </h4>
+            </div>
+
+            <table class="table table-borderless">
+                <tr>
+                    <td class="text-white-50"><i class="bi bi-building me-2"></i>Marque</td>
+                    <td>@Model.Marque</td>
+                </tr>
+                <tr>
+                    <td class="text-white-50"><i class="bi bi-car-front me-2"></i>Modèle</td>
+                    <td>@Model.Modele</td>
+                </tr>
+                <tr>
+                    <td class="text-white-50"><i class="bi bi-calendar me-2"></i>Année</td>
+                    <td>@Model.Annee</td>
+                </tr>
+                <tr>
+                    <td class="text-white-50"><i class="bi bi-palette me-2"></i>Couleur</td>
+                    <td>@Model.Couleur</td>
+                </tr>
+                <tr>
+                    <td class="text-white-50"><i class="bi bi-fuel-pump me-2"></i>Carburant</td>
+                    <td>@Model.TypeCarburant</td>
+                </tr>
+            </table>
+
+            @if (Model.Disponible)
+            {
+                <a asp-controller="Vehicules" asp-action="Reserver" asp-route-id="@Model.Id" 
+                   class="btn btn-primary btn-lg w-100 mt-3">
+                    <i class="bi bi-calendar-plus me-2"></i>Réserver ce véhicule
+                </a>
+            }
+            else
+            {
+                <button class="btn btn-secondary btn-lg w-100 mt-3" disabled>
+                    <i class="bi bi-x-circle me-2"></i>Non disponible
+                </button>
+            }
+        </div>
+    </div>
+</div>

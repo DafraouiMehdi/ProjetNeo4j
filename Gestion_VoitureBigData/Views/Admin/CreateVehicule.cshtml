@@ -1,0 +1,80 @@
+@model Gestion_VoitureBigData.Models.Vehicule
+@{
+    ViewData["Title"] = "Ajouter un véhicule";
+}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index" class="text-info">Administration</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Vehicules" class="text-info">Véhicules</a></li>
+        <li class="breadcrumb-item active text-white-50">Ajouter</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h4 class="mb-4"><i class="bi bi-plus-circle me-2"></i>Ajouter un véhicule</h4>
+
+            <form asp-controller="Admin" asp-action="CreateVehicule" method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Marque *</label>
+                        <input type="text" name="Marque" class="form-control" placeholder="Ex: Renault" 
+                               value="@Model?.Marque" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Modèle *</label>
+                        <input type="text" name="Modele" class="form-control" placeholder="Ex: Clio" 
+                               value="@Model?.Modele" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Année</label>
+                        <input type="number" name="Annee" class="form-control" min="2000" max="2030" 
+                               value="@Model?.Annee" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Couleur</label>
+                        <input type="text" name="Couleur" class="form-control" placeholder="Ex: Rouge" 
+                               value="@Model?.Couleur" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Type de carburant</label>
+                        <select name="TypeCarburant" class="form-select">
+                            <option value="Essence" selected>Essence</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Hybride">Hybride</option>
+                            <option value="Électrique">Électrique</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Prix par jour (€) *</label>
+                        <input type="number" name="PrixParJour" class="form-control" min="1" step="0.01" 
+                               placeholder="Ex: 50" value="@Model?.PrixParJour" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">URL de l'image</label>
+                        <input type="url" name="ImageUrl" class="form-control" 
+                               placeholder="https://example.com/image.jpg" value="@Model?.ImageUrl" />
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input type="checkbox" name="Disponible" value="true" class="form-check-input" 
+                                   id="disponible" checked="@Model?.Disponible" />
+                            <label class="form-check-label" for="disponible">Disponible à la location</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary flex-grow-1">
+                        <i class="bi bi-check-circle me-1"></i>Ajouter le véhicule
+                    </button>
+                    <a asp-controller="Admin" asp-action="Vehicules" class="btn btn-outline-secondary">
+                        <i class="bi bi-x me-1"></i>Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

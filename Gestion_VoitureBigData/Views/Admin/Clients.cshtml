@@ -1,0 +1,52 @@
+@model IEnumerable<Gestion_VoitureBigData.Models.Client>
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index" class="text-info">Administration</a></li>
+        <li class="breadcrumb-item active text-white-50">Clients</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="bi bi-people me-2"></i>Clients inscrits</h2>
+        <p class="text-white-50 mb-0">Liste de tous les clients du système</p>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var client in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                             style="width: 50px; height: 50px; background: rgba(102, 126, 234, 0.3);">
+                            <i class="bi bi-person-fill text-info fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">@client.Nom</h6>
+                            <small class="text-white-50">@client.Email</small>
+                        </div>
+                    </div>
+                    <div class="text-white-50">
+                        <i class="bi bi-telephone me-2"></i>@(string.IsNullOrEmpty(client.Telephone) ? "Non renseigné" : client.Telephone)
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="card p-5 text-center">
+        <i class="bi bi-people display-1 text-white-50 mb-3"></i>
+        <h4>Aucun client</h4>
+        <p class="text-white-50">Aucun client n'est encore inscrit.</p>
+    </div>
+}

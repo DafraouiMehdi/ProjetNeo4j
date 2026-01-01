@@ -1,0 +1,39 @@
+@model Gestion_VoitureBigData.Models.Client
+@{
+    ViewData["Title"] = "Mon Profil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-person-circle display-1 text-info"></i>
+                <h3 class="mt-3">Mon Profil</h3>
+            </div>
+
+            <table class="table table-borderless">
+                <tr>
+                    <td class="text-white-50"><i class="bi bi-person me-2"></i>Nom</td>
+                    <td class="fw-bold">@Model?.Nom</td>
+                </tr>
+                <tr>
+                    <td class="text-white-50"><i class="bi bi-envelope me-2"></i>Email</td>
+                    <td>@Model?.Email</td>
+                </tr>
+                <tr>
+                    <td class="text-white-50"><i class="bi bi-telephone me-2"></i>Téléphone</td>
+                    <td>@(Model?.Telephone ?? "Non renseigné")</td>
+                </tr>
+            </table>
+
+            <div class="d-flex gap-2 mt-4">
+                <a asp-controller="Reservations" asp-action="Index" class="btn btn-primary flex-grow-1">
+                    <i class="bi bi-calendar-check me-1"></i>Mes réservations
+                </a>
+                <a asp-controller="Client" asp-action="Logout" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

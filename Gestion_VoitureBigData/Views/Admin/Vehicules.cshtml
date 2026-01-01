@@ -1,0 +1,107 @@
+@model IEnumerable<Gestion_VoitureBigData.Models.Vehicule>
+@{
+    ViewData["Title"] = "Gestion des Véhicules";
+}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index" class="text-info">Administration</a></li>
+        <li class="breadcrumb-item active text-white-50">Véhicules</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="bi bi-car-front me-2"></i>Gestion des Véhicules</h2>
+        <p class="text-white-50 mb-0">Gérez le parc automobile</p>
+    </div>
+    <a asp-controller="Admin" asp-action="CreateVehicule" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Ajouter un véhicule
+    </a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Marque / Modèle</th>
+                    <th>Année</th>
+                    <th>Détails</th>
+                    <th>Prix/jour</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var vehicule in Model)
+                {
+                    <tr>
+                        <td style="width: 80px;">
+                            @if (!string.IsNullOrEmpty(vehicule.ImageUrl))
+                            {
+                                <img src="@vehicule.ImageUrl" class="rounded" alt="@vehicule.Marque" 
+                                     style="width: 60px; height: 40px; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <div class="rounded d-flex align-items-center justify-content-center"
+                                     style="width: 60px; height: 40px; background: rgba(102, 126, 234, 0.2);">
+                                    <i class="bi bi-car-front text-info"></i>
+                                </div>
+                            }
+                        </td>
+                        <td>
+                            <strong>@vehicule.Marque</strong>
+                            <br><small class="text-white-50">@vehicule.Modele</small>
+                        </td>
+                        <td>@vehicule.Annee</td>
+                        <td>
+                            <span class="badge bg-info me-1">@vehicule.Couleur</span>
+                            <span class="badge bg-secondary">@vehicule.TypeCarburant</span>
+                        </td>
+                        <td><span class="text-info fw-bold">@vehicule.PrixParJour €</span></td>
+                        <td>
+                            @if (vehicule.Disponible)
+                            {
+                                <span class="badge bg-success">Disponible</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Réservé</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <a asp-controller="Admin" asp-action="EditVehicule" asp-route-id="@vehicule.Id" 
+                                   class="btn btn-sm btn-outline-info">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form asp-controller="Admin" asp-action="DeleteVehicule" asp-route-id="@vehicule.Id" 
+                                      method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                            onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce véhicule?')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="card p-5 text-center">
+        <i class="bi bi-car-front display-1 text-white-50 mb-3"></i>
+        <h4>Aucun véhicule</h4>
+        <p class="text-white-50">Commencez par ajouter des véhicules au parc.</p>
+        <a asp-controller="Admin" asp-action="CreateVehicule" class="btn btn-primary mt-2">
+            <i class="bi bi-plus-circle me-1"></i>Ajouter un véhicule
+        </a>
+    </div>
+}
